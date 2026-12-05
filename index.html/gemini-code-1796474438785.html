@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>නිර්වාණය — බෞද්ධ ධර්ම දර්ශනය</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6ef;
+      --surface: #ffffff;
+      --ink: #241b12;
+      --muted: #665848;
+      --accent: #b86b19;
+      --accent-soft: #f5e6d0;
+      --border: #e5d8c5;
+      --shadow: 0 12px 30px rgba(36, 27, 18, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Sinhala', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.85;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2e1d0f 0%, #593514 55%, #8f5419 100%);
+      color: #fff8ee;
+      padding: 64px 20px 80px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 248, 238, 0.16);
+      border: 1px solid rgba(255, 248, 238, 0.3);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0 auto 24px;
+      color: #f6ead8;
+      font-size: 1.08rem;
+    }
+
+    .quote-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 4px solid #f2b866;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: #fff3df;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 252, 247, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1060px;
+      margin: -36px auto 64px;
+      padding: 0 20px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 18px 20px;
+    }
+
+    .photo-caption h2 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: #4d2c0e;
+    }
+
+    .photo-caption p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    section.dhamma-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      color: #4d2c0e;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: #fdf9f3;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: #fdf9f3;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .step-num {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px 48px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">සද්ධර්ම විමසුම • නිර්වාණ මාර්ගය</div>
+    <h1>නිර්වාණය විෂය ධර්මය</h1>
+    <p>
+      තෘෂ්ණාව, ද්වේෂය සහ මෝහය මුළුමනින්ම සංසිඳී යන පරම සාන්ත තත්ත්වය වූ නිර්වාණය පිළිබඳ
+      සරල හා ගැඹුරු ධර්ම විවරණය.
+    </p>
+    <div class="quote-box">
+      “නිබ්බානං පරමං සුඛං” — නිර්වාණය පරම සැපයයි.
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <button class="nav-btn active" data-target="all">සියල්ල</button>
+      <button class="nav-btn" data-target="nirvana">නිර්වාණ ස්වභාවය</button>
+      <button class="nav-btn" data-target="path">භාවනා හා මාර්ගය</button>
+      <button class="nav-btn" data-target="reflection">ත්‍රිලක්ෂණ මෙනෙහි කිරීම</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="gallery">
+      <article class="photo-card">
+        <img
+          src="https://cdn.lakpura.com/v/1600/c/e/4/a/f/jaya-sri-maha-bodhi-e4afa05191aaa613fb3571550fe5e37c.jpg"
+          alt="ශ්‍රී මහා බෝධි වෘක්ෂය"
+        />
+        <div class="photo-caption">
+          <h2>බෝධි වෘක්ෂය</h2>
+          <p>
+            සිද්ධාර්ථ ගෞතම බෝධිසත්ත්වයන් වහන්සේ බුද්ධත්වයට පත්වූ අවස්ථාව සිහිගන්වන
+            පූජනීය සංකේතයකි.
+          </p>
+        </div>
+      </article>
+
+      <article class="photo-card">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/2/29/Toluwila_Seated_Buddha_Statue.jpg?utm_source=si.wikipedia.org&utm_campaign=index&utm_content=original"
+          alt="සමාධි බුදු පිළිම වහන්සේ"
+        />
+        <div class="photo-caption">
+          <h2>බුදු පිළිම වහන්සේ</h2>
+          <p>
+            සන්සුන් සමාධි ඉරියව්ව තුළින් සිතේ එකඟතාව, කරුණාව සහ නිවුණු බව
+            පිළිබිඹු කරයි.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <section class="dhamma-section" data-category="nirvana">
+      <h2 class="section-title">නිර්වාණය යනු කුමක්ද?</h2>
+      <p>
+        බුදු දහමට අනුව <strong>නිර්වාණය</strong> යනු හුදෙක් භෞතික ස්ථානයක් නොව, කෙලෙස් ගිනි
+        නිවී යාමෙන් ලබන පරම විමුක්තියයි. රාග, ද්වේෂ, මෝහ යන මූලික අකුසල මූලයන්
+        සිඳ දැමූ විට සිතේ ඇතිවන නිත්‍ය සැනසීම එයින් හැඟවේ.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>සෝපාදිශේස නිර්වාණය</h3>
+          <p>කෙලෙස් සම්පූර්ණයෙන් නැසූ නමුත් පංචස්කන්ධය තවමත් පවතින රහතන් වහන්සේලාගේ තත්ත්වය.</p>
+        </div>
+        <div class="card">
+          <h3>අනුපාදිශේස නිර්වාණය</h3>
+          <p>පිරිනිවන් පෑමෙන් පසු නැවත ඉපදීමක් හෝ පංචස්කන්ධයක් ඉතිරි නොවන පරම නිවීම.</p>
+        </div>
+        <div class="card">
+          <h3>නිර්වාණයේ ගුණ</h3>
+          <p>අජරාමර, අමෘත, සාන්ත, ප්‍රණීත සහ සංසාර දුකෙන් මිදීමේ අවසන් ගමනාන්තය.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dhamma-section" data-category="path">
+      <h2 class="section-title">නිර්වාණය කරා යන ත්‍රිශික්ෂා මාර්ගය</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>සීලය (ශික්ෂාව)</h3>
+            <p>ප්‍රාණඝාතය, සොරකම, කාමමිථ්‍යාචාරය, මුසාවාදය සහ මත්පැන්/මත්ද්‍රව්‍ය වලින් වැළකී කය හා වචනය සංවර කිරීම.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>සමාධිය (සිතේ එකඟතාව)</h3>
+            <p>ආනාපානසති හෝ මෛත්‍රී භාවනා වඩමින් සිත විසිරීමෙන් මුදවා සන්සුන් හා නිරවුල් කර ගැනීම.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>ප්‍රඥාව (යථාර්ථාවබෝධය)</h3>
+            <p>සියලු සංස්කාර ධර්මයන්ගේ සැබෑ ස්වභාවය තේරුම් ගෙන ඇලීම් හා ගැටීම් අත්හැරීම.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dhamma-section" data-category="reflection">
+      <h2 class="section-title">ත්‍රිලක්ෂණය මෙනෙහි කිරීම</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>අනිත්‍ය</h3>
+          <p>හටගත් සියල්ල වෙනස් වන සුළු බවත්, කිසිවක් සදාකාලික නොවන බවත් දැකීම.</p>
+        </div>
+        <div class="card">
+          <h3>දුක්ඛ</h3>
+          <p>තෘෂ්ණාව නිසා ඇතිවන පීඩාකාරී ස්වභාවය සහ සංසාරික බර යථා පරිදි තේරුම් ගැනීම.</p>
+        </div>
+        <div class="card">
+          <h3>අනාත්ම</h3>
+          <p>මාගේය, මම වෙමි යන මාන්නයට හසු විය හැකි ස්ථිර ආත්මයක් නොමැති බව දැකීම.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    සියලු සත්ත්වයෝ නිදුක් වෙත්වා, නිරෝගී වෙත්වා, සුවපත් වෙත්වා!
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.dhamma-section');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const target = btn.dataset.target;
+        sections.forEach((sec) => {
+          if (target === 'all' || sec.dataset.category === target) {
+            sec.style.display = 'block';
+          } else {
+            sec.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
